@@ -18,7 +18,7 @@ Readings come from the simulator (edge layer), which streams each patient's rows
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. Test results: [`docs/test-plan.md`](docs/test-plan.md).
 
 ## Data
-Synthetic only: 60 patients × 30 readings in `data/demo_vitals.csv`, labelled Normal / Warning / Critical by threshold rules. The simulator streams each patient's rows exactly as written, one a minute, and injects faults (dropouts, delays, impossible values, duplicates) to test R9. Details: [`data/DATA_CARD.md`](data/DATA_CARD.md). No real patient data is used.
+Synthetic only: 60 patients × 30 readings in `data/demo_vitals.csv`, labelled Normal / Warning / Critical by threshold rules. The simulator streams each patient's rows exactly as written, one a minute, and injects faults (dropouts, delays, impossible values, duplicates) to test R9. Details: [`data/DATA_CARD.md`](data/DATA_CARD.md). The data is fully synthetic no real patient information has been used.
 
 ## Model and results
 Random forest with a Critical cut-off of 0.3 (`models/model_v2.joblib`), tested by 5-fold cross-validation on patients the model never saw (notebook 02).
