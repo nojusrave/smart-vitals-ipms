@@ -1,0 +1,11 @@
+# Only what the running services need (used by the Docker image).
+# requirements.txt adds the notebook and test tools.
+numpy
+pandas>=2.0
+scikit-learn>=1.2
+joblib
+streamlit
+altair
+requests
+fastapi
+uvicorn

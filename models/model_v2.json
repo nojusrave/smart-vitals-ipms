@@ -1,0 +1,40 @@
+{
+  "target": "status",
+  "labels": [
+    "Critical",
+    "Normal",
+    "Warning"
+  ],
+  "features": [
+    "risk_level",
+    "diabetic",
+    "heart_rate",
+    "spo2",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "glucose"
+  ],
+  "critical_cutoff": 0.3,
+  "how_to_use": "Critical if P(Critical) >= critical_cutoff, otherwise the most likely label",
+  "evaluation": "5-fold cross-validation by patient, cut-off tuned on training patients only (notebook 02)",
+  "cv_scores": {
+    "recall: Critical": 0.938,
+    "precision: Critical": 0.807,
+    "F1 (macro)": 0.827,
+    "balanced accuracy": 0.826,
+    "accuracy": 0.942,
+    "missed Critical": 13.0,
+    "false alarms per 100 Normal": 0.413
+  },
+  "example_row": {
+    "risk_level": 1.0,
+    "diabetic": 0.0,
+    "heart_rate": 58.0,
+    "spo2": 97.3,
+    "systolic_bp": 108.0,
+    "diastolic_bp": 82.0,
+    "temperature": 37.1,
+    "glucose": null
+  }
+}

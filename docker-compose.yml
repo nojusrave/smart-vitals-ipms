@@ -1,0 +1,43 @@
+# T12 / R11: docker compose up  ->  API on :8000, dashboard on :8501, simulator streaming.
+# Secrets come from a .env file next to this one (git-ignored), e.g.
+#   MEDLINK_DEVICE_KEY=some-long-random-string
+#   MEDLINK_PASSCODE=your-demo-passcode
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      MEDLINK_DB: /data/ipms.db
+      MEDLINK_DEVICE_KEY: ${MEDLINK_DEVICE_KEY:?set MEDLINK_DEVICE_KEY in .env}
+      MEDLINK_PASSCODE: ${MEDLINK_PASSCODE:-medlink2026}
+    volumes:
+      - ipms-data:/data
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      retries: 10
+
+  simulator:
+    build: .
+    command: python simulator/iot_simulator.py --api-url http://api:8000/api/vitals --interval 2
+    environment:
+      MEDLINK_DEVICE_KEY: ${MEDLINK_DEVICE_KEY}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      MEDLINK_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  ipms-data:
